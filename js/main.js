@@ -13,31 +13,16 @@
     } else el.textContent = value;
   });
 
-  /* 2. Open the right page for the address (#fabric-desk, #contact ...) */
+  document.title = document.title.replace("Your Company", COMPANY.name);
+
+  /* 2. Menu button on phones */
   const menu = $(".menu"), menuBtn = $(".menu-btn");
   const setMenu = (open) => { menu.classList.toggle("is-open", open); menuBtn.setAttribute("aria-expanded", open); };
-  const show = (first) => {
-    const target = document.getElementById(location.hash.slice(1));
-    const page = target?.closest(".page") || $("#home");
-    const changed = !page.classList.contains("is-open");
-    $$(".page").forEach((p) => p.classList.toggle("is-open", p === page));
-    setMenu(false);
-    document.title = (page.dataset.title ? page.dataset.title + " | " : "") + COMPANY.name;
-    if (target && target !== page) target.scrollIntoView({ behavior: changed ? "instant" : "auto" });
-    else if (!first || target) scrollTo({ top: 0, behavior: "instant" });
-    if (changed && !first && page !== $("#home")) page.querySelector("h1").focus({ preventScroll: true });
-  };
-  addEventListener("hashchange", () => show(false));
-  /* A click on the link of the page or section that is already open */
-  document.addEventListener("click", (e) => {
-    const a = e.target.closest('a[href^="#"]');
-    if (a && a.hash === location.hash) { e.preventDefault(); show(false); }
-  });
   menuBtn.addEventListener("click", () => setMenu(!menu.classList.contains("is-open")));
-  show(true);
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
 
   /* 3. Enquiry form: opens WhatsApp or email with the message ready to send */
-  $("#enquiry").addEventListener("submit", (e) => {
+  $("#enquiry")?.addEventListener("submit", (e) => {
     e.preventDefault();
     const note = $(".form-note"), value = (id) => document.getElementById(id).value.trim();
     const text = `New enquiry from the website\nName: ${value("f-name")}\nContact: ${value("f-reach")}\n\n${value("f-need")}`;

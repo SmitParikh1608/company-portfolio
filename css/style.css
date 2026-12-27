@@ -36,16 +36,14 @@ img { display: block; width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: 6px; }
 a:hover { color: var(--blue); }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-[tabindex="-1"]:focus { outline: none; }
 .wrap { padding-inline: var(--side); }
 .lead { font-size: clamp(19px, 1.7vw, 23px); line-height: 1.42; color: var(--soft-ink); max-width: 27em; }
 .note { color: var(--grey); }
 .btn { display: inline-block; padding: 11px 20px; border: 0; border-radius: 6px; background: var(--ink); color: #fff; font: inherit; font-weight: 550; text-align: center; text-decoration: none; cursor: pointer; }
 .btn:hover { background: var(--blue); color: #fff; }
 .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 48px; }
-/* One page is shown at a time. Without JavaScript they all show, one under the other. */
-.js .page { display: none; }
-.js .page.is-open { display: block; }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 9; padding: 10px 16px; background: var(--ink); color: #fff; }
+.skip:focus { left: 8px; }
 
 /* ---------- 2 Header ---------- */
 .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 36px; padding-block: 18px; }
@@ -122,6 +120,7 @@ input, textarea { width: 100%; min-height: 50px; padding: 11px 14px; border: 1px
 textarea { min-height: 120px; resize: vertical; }
 form .btn { padding: 14px 20px; font-weight: 600; }
 .form-note:empty { display: none; }
+.small { font-size: 15px; color: var(--grey); }
 
 footer { font-size: 16px; }
 footer .row { padding-block: 22px 28px; gap: 8px 32px; }
@@ -175,6 +174,13 @@ blockquote .note { margin-top: 16px; }
 .next strong { font-size: clamp(34px, 4.4vw, 64px); font-weight: 540; line-height: 1.02; letter-spacing: -.042em; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 9px; }
 .next .pic { display: block; overflow: hidden; }
 .next img { height: clamp(240px, 34vw, 560px); object-fit: cover; object-position: var(--pos); background: var(--tone); }
+
+/* Privacy page */
+.text-page { padding-block: clamp(36px, 5vw, 76px) clamp(64px, 8vw, 128px); }
+.text-page h2 { margin: 48px 0 10px; font-size: 26px; font-weight: 600; line-height: 1.25; letter-spacing: -.028em; }
+.text-page p { max-width: 36em; }
+.text-page h1 + .lead { margin-top: 24px; }
+.text-page .note { margin-top: 48px; }
 
 /* ---------- 5 Phone sizes ---------- */
 @media (max-width: 680px) {
