@@ -1,47 +1,41 @@
-COMPANY PORTFOLIO WEBSITE
+LIVE 3D PORTFOLIO WEBSITE
 
-TO SEE IT
-Download the folder and double-click index.html. It opens in your browser.
+Open it
+  Double-click index.html. It works without internet.
 
-TO CHANGE YOUR COMPANY DETAILS
-Open js/company.js in Notepad. Change the name, phone, WhatsApp number, email
-and address, then save. Every page updates.
-The enquiry form opens WhatsApp (or email) with the visitor's message ready to
-send. It needs your WhatsApp number or your email in this file.
-Google and WhatsApp previews read the name from the top of each .html file, so
-also replace "Your Company" there.
+Change your company details
+  Open js/company.js. Write your name, phone, WhatsApp number and email.
+  The WhatsApp number needs the country code, for example 919800000000.
+  The enquiry form starts to work when a WhatsApp number or email is there.
 
-TO CHANGE THE TEXT
-Open the page you want in Notepad, change the words you see and save.
-Words in [BRACKETS] are waiting for your real details.
+Change or add a project
+  Open js/projects.js. Each project is one block between { and }.
+  Copy a block, change the words, and the website adds the project by itself:
+  the laptop screen, the floating screen, the buttons and the form choices.
 
-TO CHANGE A PICTURE
-Put your picture in the images folder with the same file name as the old one.
-The share-....jpg pictures are shown when someone sends your link on WhatsApp
-or LinkedIn. Keep them 1200 x 630.
+Use your own website pictures
+  Take a long screenshot of the website, 1170 wide and 2048 high.
+  Put it in the images folder and write its file name after "screen".
+  "light" is the colour of the stage light for that project.
+  When you open the website by double-click, new pictures show only after the
+  website is online or runs on a local server. This is a browser safety rule.
 
-BEFORE YOU SHOW IT TO CLIENTS
-- Replace the four sample projects. They are examples, not real work.
-- Fill in every [BRACKET] and remove the note lines on "Selected work" and
-  "The result".
-- Keep only the promises you will follow: the week plan, the price in writing
-  and the client owning the code.
-- Read privacy.html and check that it is true for your company.
+Before you show it to clients
+  The websites on the laptop screen are samples with made-up names. Put in
+  real screenshots of your own projects.
+  Fill in your details in js/company.js.
+  Google and WhatsApp previews read the name from the top of index.html and
+  privacy.html, so change "Your Company" there also.
+  Read privacy.html and check that it is true for your company.
+  images/share-home.jpg is the picture people see when you send your link.
 
-IF YOU USE YOUR OWN DOMAIN
-Replace https://smitparikh1608.github.io/company-portfolio/ with your new
-address at the top of every .html file and in sitemap.xml.
+Put it online
+  Upload all files to any web hosting, or to GitHub Pages. No database is needed.
+  If you use your own domain, replace
+  https://smitparikh1608.github.io/company-portfolio/ with your new address
+  in index.html, privacy.html and sitemap.xml.
 
-WHAT IS INSIDE
-index.html            home page
-fabric-desk.html      project page
-clinic-booking.html   project page
-fleet-tracker.html    project page
-plant-floor.html      project page
-privacy.html          privacy page
-sitemap.xml           list of pages for Google
-css/style.css         colours, letter sizes and layout
-js/company.js         your company details
-js/main.js            menu and enquiry form
-images/               all pictures
-fonts/                the Host Grotesk font (free licence included)
+Good to know
+  Phones and computers without 3D support see still pictures in place of the 3D.
+  Visitors who turn off animation on their device get a calm version.
+  3D library: three.js (MIT licence). Font: Archivo (Open Font License).
